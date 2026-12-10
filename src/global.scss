@@ -10,20 +10,20 @@
  */
 
 /* Core CSS required for Ionic components to work properly */
-@import "@ionic/angular/css/core.css";
+@import '@ionic/angular/css/core.css';
 
 /* Basic CSS for apps built with Ionic */
-@import "@ionic/angular/css/normalize.css";
-@import "@ionic/angular/css/structure.css";
-@import "@ionic/angular/css/typography.css";
-@import "@ionic/angular/css/display.css";
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/display.css';
 
 /* Optional CSS utils that can be commented out */
-@import "@ionic/angular/css/padding.css";
-@import "@ionic/angular/css/float-elements.css";
-@import "@ionic/angular/css/text-alignment.css";
-@import "@ionic/angular/css/text-transformation.css";
-@import "@ionic/angular/css/flex-utils.css";
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/float-elements.css';
+@import '@ionic/angular/css/text-alignment.css';
+@import '@ionic/angular/css/text-transformation.css';
+@import '@ionic/angular/css/flex-utils.css';
 
 /**
  * Ionic Dark Mode
@@ -34,7 +34,7 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.always.css";
+@import '@ionic/angular/css/palettes/dark.always.css';
 
 :root,
 :root.ios,
@@ -111,17 +111,35 @@ ion-app {
   max-width: 480px;
   margin: 0 auto;
 }
-@media (min-width: 600px) and (min-height: 760px) {
-  ion-app {
-    max-height: 844px;
-    margin: auto;
+@media (min-width: 600px) {
+  ion-app.ion-page {
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    width: 390px;
+    height: 844px;
+    max-width: none;
+    margin: 0;
+    transform: translate(-50%, -50%) scale(var(--phone-scale, 1));
     border: 8px solid #1b2531;
     border-radius: 36px;
     overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
   }
+}
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
 }
 html,
 body {
   /*background: #080c11;*/
-  background: #b4c4d7;
+  /*background: #b4c4d7;*/
+  background: #2a3a4f;
 }
