@@ -10,6 +10,7 @@ A calorie and nutrition tracking app built as a learning project with Angular an
 
 - **Personal targets:** daily calories and macros (protein, fat, carbs) calculated from sex, age, height, weight, activity level and goal (Mifflin-St Jeor formula)
 - **Food diary:** log food by meal (breakfast, lunch, dinner, snack); data is saved per day
+- **Day switcher:** browse and edit entries for yesterday, today and tomorrow
 - **Product search:** look up products and their nutrition values via the Open Food Facts API
 - **Water tracker:** daily water goal based on body weight, tracked in glasses
 - **Statistics:** calories and water for the last 7 days
