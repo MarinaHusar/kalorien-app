@@ -1,11 +1,13 @@
-import { Injectable, inject } from "@angular/core";
-import { UserProfile } from "./user-profile";
+import { Injectable, inject } from '@angular/core';
+import { UserProfile } from './user-profile';
+import { Diary } from './diary';
 
 @Injectable({
-  providedIn: "root",
+  providedIn: 'root',
 })
 export class Water {
   private profile = inject(UserProfile);
+  private diary = inject(Diary);
 
   amountMl = 0;
 
@@ -28,14 +30,14 @@ export class Water {
   }
 
   private get storageKey(): string {
-    return "water-" + new Date().toLocaleDateString("sv-SE");
+    return 'water-' + this.diary.selectedDate.toLocaleDateString('sv-SE');
   }
 
   private save(): void {
     localStorage.setItem(this.storageKey, String(this.amountMl));
   }
 
-  private load(): void {
+  load(): void {
     const saved = localStorage.getItem(this.storageKey);
     this.amountMl = saved ? Number(saved) : 0;
   }
@@ -45,11 +47,9 @@ export class Water {
     for (let i = days - 1; i >= 0; i--) {
       const date = new Date();
       date.setDate(date.getDate() - i);
-      const saved = localStorage.getItem(
-        "water-" + date.toLocaleDateString("sv-SE"),
-      );
+      const saved = localStorage.getItem('water-' + date.toLocaleDateString('sv-SE'));
       result.push({
-        label: date.toLocaleDateString("de-DE", { weekday: "short" }),
+        label: date.toLocaleDateString('de-DE', { weekday: 'short' }),
         amountMl: saved ? Number(saved) : 0,
       });
     }

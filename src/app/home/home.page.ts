@@ -1,31 +1,41 @@
-import { Component, inject } from "@angular/core";
-import { RouterLink } from "@angular/router";
-import {
-  IonButton,
-  IonHeader,
-  IonToolbar,
-  IonTitle,
-  IonContent,
-} from "@ionic/angular";
-import { Diary } from "../services/diary";
-import { UserProfile } from "../services/user-profile";
-import { Water } from "../services/water";
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { IonButton, IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/angular';
+import { Diary } from '../services/diary';
+import { UserProfile } from '../services/user-profile';
+import { Water } from '../services/water';
 
 @Component({
-  selector: "app-home",
-  templateUrl: "home.page.html",
-  styleUrls: ["home.page.scss"],
+  selector: 'app-home',
+  templateUrl: 'home.page.html',
+  styleUrls: ['home.page.scss'],
   imports: [IonButton, IonHeader, IonToolbar, IonTitle, IonContent, RouterLink],
 })
 export class HomePage {
   diary = inject(Diary);
   profile = inject(UserProfile);
   water = inject(Water);
-  today = new Date().toLocaleDateString("de-DE", {
-    weekday: "short",
-    day: "numeric",
-    month: "long",
-  });
+  get today(): string {
+    return this.diary.selectedDate.toLocaleDateString('de-DE', {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'long',
+    });
+  }
+  changeDay(offset: number): void {
+    this.diary.changeDay(offset);
+    this.water.load();
+  }
+  get dayTitle(): string {
+    const start = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+    const diff = Math.round((start(this.diary.selectedDate) - start(new Date())) / 86400000);
+    if (diff === 0) return 'Heute';
+    if (diff === -1) return 'Gestern';
+    if (diff === 1) return 'Morgen';
+    return this.diary.selectedDate.toLocaleDateString('de-DE', {
+      weekday: 'long',
+    });
+  }
 
   get glasses(): number[] {
     const needed = Math.max(this.water.goalMl, this.water.amountMl);

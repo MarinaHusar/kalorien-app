@@ -6,19 +6,16 @@
 
 <ion-content class="ion-padding">
   <div class="page-header">
-    <h1>Heute</h1>
-    <span class="page-date">{{ today }}</span>
+    <h1>{{ dayTitle }}</h1>
+    <div class="day-switch">
+      <button class="day-button" type="button" (click)="changeDay(-1)">‹</button>
+      <span class="page-date">{{ today }}</span>
+      <button class="day-button" type="button" (click)="changeDay(1)">›</button>
+    </div>
   </div>
   <div class="ring-wrapper">
     <svg width="180" height="180" viewBox="0 0 128 128" class="ring">
-      <circle
-        cx="64"
-        cy="64"
-        r="54"
-        fill="none"
-        stroke="#2b3949"
-        stroke-width="12"
-      ></circle>
+      <circle cx="64" cy="64" r="54" fill="none" stroke="#2b3949" stroke-width="12"></circle>
       <circle
         cx="64"
         cy="64"
@@ -41,15 +38,10 @@
   <div class="macro">
     <div class="macro-header">
       <span>Eiweiß</span>
-      <span
-        >{{ diary.getTotals().protein }} / {{ profile.targets.protein }} g</span
-      >
+      <span>{{ diary.getTotals().protein }} / {{ profile.targets.protein }} g</span>
     </div>
     <div class="bar">
-      <div
-        class="bar-fill protein"
-        [style.width.%]="percent(diary.getTotals().protein, profile.targets.protein)"
-      ></div>
+      <div class="bar-fill protein" [style.width.%]="percent(diary.getTotals().protein, profile.targets.protein)"></div>
     </div>
   </div>
 
@@ -59,10 +51,7 @@
       <span>{{ diary.getTotals().fat }} / {{ profile.targets.fat }} g</span>
     </div>
     <div class="bar">
-      <div
-        class="bar-fill fat"
-        [style.width.%]="percent(diary.getTotals().fat, profile.targets.fat)"
-      ></div>
+      <div class="bar-fill fat" [style.width.%]="percent(diary.getTotals().fat, profile.targets.fat)"></div>
     </div>
   </div>
 
@@ -72,10 +61,7 @@
       <span>{{ diary.getTotals().carbs }} / {{ profile.targets.carbs }} g</span>
     </div>
     <div class="bar">
-      <div
-        class="bar-fill carbs"
-        [style.width.%]="percent(diary.getTotals().carbs, profile.targets.carbs)"
-      ></div>
+      <div class="bar-fill carbs" [style.width.%]="percent(diary.getTotals().carbs, profile.targets.carbs)"></div>
     </div>
   </div>
   <div class="water-card">
@@ -83,12 +69,8 @@
       <span class="water-title">Wasser</span>
       <div class="water-controls">
         <span class="water-amount">{{ water.amountMl }} ml</span>
-        <button class="glass-button" type="button" (click)="water.add(250)">
-          +
-        </button>
-        <button class="glass-button" type="button" (click)="water.undo(250)">
-          −
-        </button>
+        <button class="glass-button" type="button" (click)="water.add(250)">+</button>
+        <button class="glass-button" type="button" (click)="water.undo(250)">−</button>
       </div>
     </div>
     <div class="water-glasses">
@@ -103,9 +85,7 @@
     <div class="meal-card" [routerLink]="['/meal', 'breakfast']">
       <div>
         <div class="meal-name">Frühstück</div>
-        <div class="meal-kcal">
-          {{ diary.getMealCalories('breakfast') }} kcal
-        </div>
+        <div class="meal-kcal">{{ diary.getMealCalories('breakfast') }} kcal</div>
       </div>
       <ion-button
         size="small"

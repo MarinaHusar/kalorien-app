@@ -1,6 +1,6 @@
-import { Injectable } from "@angular/core";
+import { Injectable } from '@angular/core';
 
-export type MealType = "breakfast" | "lunch" | "dinner" | "snack";
+export type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snack';
 
 export interface FoodEntry {
   id: number;
@@ -14,18 +14,19 @@ export interface FoodEntry {
 }
 
 @Injectable({
-  providedIn: "root",
+  providedIn: 'root',
 })
 export class Diary {
   entries: FoodEntry[] = [];
   private nextId = 1;
+  selectedDate = new Date();
 
   constructor() {
     this.load();
   }
 
   private get storageKey(): string {
-    return "diary-" + new Date().toLocaleDateString("sv-SE");
+    return 'diary-' + this.selectedDate.toLocaleDateString('sv-SE');
   }
 
   private load(): void {
@@ -40,7 +41,16 @@ export class Diary {
     localStorage.setItem(this.storageKey, JSON.stringify(this.entries));
   }
 
-  addEntry(entry: Omit<FoodEntry, "id">): void {
+  changeDay(offset: number): void {
+    const date = new Date(this.selectedDate);
+    date.setDate(date.getDate() + offset);
+    this.selectedDate = date;
+    this.entries = [];
+    this.nextId = 1;
+    this.load();
+  }
+
+  addEntry(entry: Omit<FoodEntry, 'id'>): void {
     this.entries.push({ ...entry, id: this.nextId });
     this.nextId++;
     this.save();
@@ -81,16 +91,14 @@ export class Diary {
     for (let i = days - 1; i >= 0; i--) {
       const date = new Date();
       date.setDate(date.getDate() - i);
-      const saved = localStorage.getItem(
-        "diary-" + date.toLocaleDateString("sv-SE"),
-      );
+      const saved = localStorage.getItem('diary-' + date.toLocaleDateString('sv-SE'));
       const entries: FoodEntry[] = saved ? JSON.parse(saved) : [];
       let calories = 0;
       for (const entry of entries) {
         calories += entry.calories;
       }
       result.push({
-        label: date.toLocaleDateString("de-DE", { weekday: "short" }),
+        label: date.toLocaleDateString('de-DE', { weekday: 'short' }),
         calories,
       });
     }

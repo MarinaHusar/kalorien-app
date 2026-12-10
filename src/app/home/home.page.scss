@@ -178,3 +178,20 @@ ion-button {
   font-size: 20px;
   cursor: pointer;
 }
+.day-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.day-button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #1b2531;
+  color: var(--ion-text-color);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
